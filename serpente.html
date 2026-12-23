@@ -79,6 +79,9 @@ body.pannello #pan{display:block;position:absolute;top:0;bottom:0;right:0;left:m
 #pan label.c{display:block;font-weight:700;margin:8px 0}
 #pan label.c input{display:block;margin-top:4px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #5a55a8;background:#12102a;color:#fff;width:min(320px,100%);box-sizing:border-box}
 #pan label.v{display:flex;align-items:center;gap:10px;margin:6px 0}#pan label.v input{flex:0 1 220px}#pan label.v b{min-width:2.5em}
+#pan select,#pan input[data-k=mega]{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #5a55a8;background:#12102a;color:#fff;margin-left:6px}
+#mega{position:absolute;top:36%;width:100%;text-align:center;font-size:calc(var(--u)*11);line-height:1.05;opacity:0;color:#ff2f4e;-webkit-text-stroke:calc(var(--u)*1.8) #fff;paint-order:stroke fill}
+#mega.on{animation:msgin 2.4s both}
 #lk,#st{margin-top:8px;font-weight:700;min-height:1.4em}#pan .ok{color:#8dff5a}#pan .no{color:#ff9f6b}
 #test{position:absolute;left:0;right:0;bottom:1.2%;text-align:center;pointer-events:auto;font-family:system-ui,sans-serif;font-weight:800;font-size:calc(var(--u)*2.3);display:none}
 #test.on{display:block}
@@ -100,6 +103,7 @@ body.pannello #pan{display:block;position:absolute;top:0;bottom:0;right:0;left:m
     <div id="toasts"></div>
     <div id="mile" class="st"></div>
     <div id="big" class="st"></div>
+    <div id="mega"></div>
     <div id="msg" class="st"></div>
     <button id="snd">🔊 Tocca per attivare l'audio</button>
     <div id="fade"></div>
@@ -108,11 +112,11 @@ body.pannello #pan{display:block;position:absolute;top:0;bottom:0;right:0;left:m
 </div>
 </div>
 <div id="pan"><h1>Il Serpente Mangia Mele</h1>
-<section><h2>Prova il gioco qui accanto</h2><div class="riga"><button data-p='{"c":"like"}'>100 like</button><button data-p='{"c":"follow"}'>Follow</button><button data-p='{"c":"regalo","n":1}'>Rosa (1)</button><button data-p='{"c":"regalo","n":10}'>Regalo da 10</button><button data-p='{"c":"regalo","n":30}'>Ciambella (30)</button><button data-p='{"c":"regalo","n":199}'>Regalo da 199</button></div><div class="riga"><button data-p='{"c":"avanti"}'>Livello dopo</button><button data-p='{"c":"pausa"}'>Pausa</button><button class="r" data-p='{"c":"azzera"}'>Ricomincia da 1</button></div><p>Questa è solo una prova: non tocca il gioco in LIVE Studio. Le prove arrivano con un nome a caso seguito da 🏠.</p></section>
+<section><h2>Prova il gioco qui accanto</h2><div class="riga"><button data-p='{"c":"like"}'>100 like</button><button data-p='{"c":"follow"}'>Follower</button><button data-p='{"c":"regalo","n":1}'>Rosa (1)</button><button data-p='{"c":"regalo","n":10}'>Regalo da 10</button><button data-p='{"c":"regalo","n":30}'>Ciambella (30)</button><button data-p='{"c":"regalo","n":100}'>Regalo da 100</button><button data-p='{"c":"regalo","n":500}'>Regalo da 500</button><button data-p='{"c":"regalo","n":1000}'>Enorme (1000)</button></div><div class="riga"><button data-p='{"c":"avanti"}'>Livello dopo</button><button data-p='{"c":"pausa"}'>Pausa</button><button class="r" data-p='{"c":"azzera"}'>Ricomincia da 1</button></div><p>Questa è solo una prova: non tocca il gioco in LIVE Studio.</p></section>
 <section><h2>1. Crea il tuo link</h2><form id="f"><label class="c">Nome utente TikTok, senza @<input id="u" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="c">Chiave di Euler Stream<input id="k" type="password" autocomplete="off"></label><p id="kn">La trovi su eulerstream.com. Resta salvata solo in questo browser e dentro il tuo link.</p><div class="riga"><button class="p">Crea il link</button><button type="button" id="copia" disabled>Copia il link</button><button type="button" id="apri" disabled>Apri il gioco vero</button></div></form><div id="lk"></div></section>
 <section><h2>2. Mettilo in LIVE Studio</h2><p>Aggiungi una sorgente Link, incolla, 1080 x 1920. Lo fai una volta sola. Il link contiene la tua chiave: non mostrarlo in diretta e non mandarlo a nessuno. Chiudi le altre schede con il gioco vero, altrimenti si collega due volte.</p></section>
 <section><h2>3. Controlla il gioco in LIVE Studio</h2><div class="riga"><button class="p" data-l='{"c":"ping"}'>Controlla se è collegato</button><button data-l='{"c":"regalo","n":1}'>Rosa di prova</button><button data-l='{"c":"pausa"}'>Pausa / riprendi</button><button data-l='{"c":"avanti"}'>Livello dopo</button><button class="r" data-sicuro="1" data-l='{"c":"azzera"}'>Azzera tutto</button></div><div id="st"></div></section>
-<section><h2>Regolazioni</h2><label class="v">Musica<input type="range" min="0" max="100" data-k="vm"><b></b></label><label class="v">Effetti<input type="range" min="0" max="100" data-k="ve"><b></b></label><label class="v">Velocità serpente<input type="range" min="3" max="14" step="1" data-k="vel"><b></b></label></section></div>
+<section><h2>Regolazioni</h2><label class="v">Musica<input type="range" min="0" max="100" step="1" data-k="vm"><b></b></label><label class="v">Effetti<input type="range" min="0" max="100" step="1" data-k="ve"><b></b></label><label class="v">Velocità serpente<input type="range" min="3" max="14" step="1" data-k="vel"><b></b></label><label class="v">Lunghezza di partenza (%)<input type="range" min="30" max="90" step="5" data-k="part"><b></b></label><label class="v">Mele richieste (%)<input type="range" min="25" max="300" step="25" data-k="diff"><b></b></label><label class="v">Alza la legenda<input type="range" min="0" max="200" step="5" data-k="alza"><b></b></label><div class="riga"><label><input type="checkbox" data-k="auto"> Più gente gioca, più mele servono</label></div><div class="riga"><label>Qualità <select data-k="q"><option value="auto">Automatica</option><option value="alta">Alta</option><option value="media">Media</option><option value="bassa">Bassa</option></select></label><label>Scritta del regalo enorme <input data-k="mega" maxlength="16"></label></div><p>La lunghezza di partenza vale dal livello successivo.</p></section></div>
 <script>
 /* ================== IMPOSTAZIONI (si possono cambiare) ================== */
 const CONFIG = {
@@ -138,13 +142,17 @@ function spr(o, k, target, dt, w = 10, z = .6) { const vk = '_v' + k; let v = o[
 const W = CONFIG.COLONNE, H = CONFIG.RIGHE, N = W * H;
 const PAL = [['#4fd13a', '#2c8f2a', '#c8ff5a'], ['#ff9f3a', '#c96a12', '#ffe08a'], ['#3ac8e6', '#1a86a8', '#b8f4ff'], ['#ff5fa2', '#c02a70', '#ffc2dc'], ['#b07cff', '#6f3fd0', '#e2d0ff'], ['#ffd23f', '#c79a10', '#fff3b0']];
 
+/* ---------- qualità grafica e quanta gente sta giocando ---------- */
+const QUALITA = { ora: 'alta', auto: 'alta', n: 0, somma: 0, lenti: 0 };
+const GENTE = new Map();   // nome -> ultima volta che ha mandato qualcosa
+const gente = () => { const ora = Date.now(); for (const [k, t] of GENTE) if (ora - t > 60000) GENTE.delete(k); return GENTE.size; };
 /* ---------- palco 9:16 ---------- */
 const stage = $('stage'), cv = $('c'), g = cv.getContext('2d');
 let SW = 0, SH = 0, DPR = 1, U = 4, BX = 0, BY = 0, CS = 10;
 function resize() {
   const rc = document.getElementById('gioco').getBoundingClientRect(), w = Math.max(60, rc.width || innerWidth), h = Math.max(100, rc.height || innerHeight); SH = Math.min(h, w * 16 / 9); SW = SH * 9 / 16; U = SW / 100;
   stage.style.width = SW + 'px'; stage.style.height = SH + 'px'; stage.style.setProperty('--u', U + 'px');
-  DPR = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(SW * DPR); cv.height = Math.round(SH * DPR);
+  DPR = Math.min(devicePixelRatio || 1, QUALITA.ora === 'alta' ? 2 : QUALITA.ora === 'media' ? 1.25 : .85); cv.width = Math.round(SW * DPR); cv.height = Math.round(SH * DPR);
   CS = Math.min(SW * .86 / W, SH * .48 / H); BX = (SW - CS * W) / 2; BY = SH * .255;
 }
 addEventListener('resize', resize);
@@ -215,7 +223,9 @@ const G = { level: 1, done: 0, top: {}, likeAcc: 0, phase: 'play', phT: 0, t: 0,
 let S = null, parts = [], rings = [], ws = null;
 const stars = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), z: rnd(.3, 1) }));
 const px = c => BX + (c % W + .5) * CS, py = c => BY + (((c / W) | 0) + .5) * CS;
-const needNow = () => { const p = S.len / N; let base = 1; for (const [lim, n] of CONFIG.MELE_PER_PEZZO) { base = n; if (p < lim) break; } return Math.ceil(base * (1 + CONFIG.AUMENTO_A_LIVELLO * (G.level - 1))); };
+const needNow = () => { const p = S.len / N; let base = 1; for (const [lim, n] of CONFIG.MELE_PER_PEZZO) { base = n; if (p < lim) break; } const folla = typeof CONF !== 'undefined' && CONF.auto ? 1 + clamp((gente() - 5) / 45, 0, 1) : 1;   // da 5 persone in su, fino al doppio
+  const diff = typeof CONF !== 'undefined' ? clamp(CONF.diff, 25, 300) / 100 : 1;
+  return Math.max(1, Math.ceil(base * (1 + CONFIG.AUMENTO_A_LIVELLO * (G.level - 1)) * diff * folla)); };
 function newLevel(keepQueue) {
   const q = keepQueue && S ? S.queue : 0;
   S = { cyc: makeCycle(), head: 0, len: Math.round(N * CONFIG.PARTENZA), credit: 0, eaten: 0, apples: new Map(), queue: q, tailMoved: true, f: 0, speed: CONFIG.VELOCITA, mouth: 0, gulp: 1, bulges: [], tongue: 0, wave: -1, spawnT: 0, lv: G.level, turbo: false, mile: Math.floor(CONFIG.PARTENZA * 20 + .001), trail: [] };
@@ -234,8 +244,10 @@ function msg(big, small) { const m = $('msg'); m.textContent = big; if (small) {
 // qualcuno manda mele
 function addApples(n, user, count) { n = Math.max(0, Math.round(n)); if (!n) return; S.queue += n; if (count !== false && user) { const k = String(user).slice(0, 24); G.top[k] = (G.top[k] || 0) + n; renderTop(); } toast(user || 'Qualcuno', n); SFX.gift(n); save();
   if (n >= 100) { G.shake = Math.min(1.6, .6 + n / 600); G.flash = .55; const b = $('big'); b.textContent = user || 'Qualcuno'; const e = document.createElement('em'); e.textContent = '+' + n.toLocaleString('it-IT') + ' 🍎'; b.append(e); reflow(b, 'on');
-    for (let i = 0, k = Math.min(70, 12 + n / 8); i < k; i++) parts.push({ x: rnd(0, SW), y: -rnd(0, SH * .5), vx: rnd(-.5, .5) * CS, vy: rnd(14, 26) * CS, t: -i * .012 * rnd(.9, 1.1), life: 3, col: '', r: rnd(.3, .5), rain: 1, rot: rnd(0, 6) }); } }
+    for (let i = 0, k = Math.min(70, 12 + n / 8) * (QUALITA.ora === 'bassa' ? .35 : 1); i < k; i++) parts.push({ x: rnd(0, SW), y: -rnd(0, SH * .5), vx: rnd(-.5, .5) * CS, vy: rnd(14, 26) * CS, t: -i * .012 * rnd(.9, 1.1), life: 3, col: '', r: rnd(.3, .5), rain: 1, rot: rnd(0, 6) }); } }
 function onEvent(m) {
+  if (m.user) GENTE.set(String(m.user), Date.now());
+  if (m.type === 'gift' && Math.max(1, m.coins | 0) * Math.max(1, m.count | 0) >= 1000 && CONF.mega.trim()) { $('mega').textContent = CONF.mega.trim(); reflow($('mega'), 'on'); G.shake = 1.6; G.flash = .8; }
   if (m.type === 'gift') addApples(Math.max(1, m.coins | 0) * Math.max(1, m.count | 0) * CONFIG.MELE_PER_MONETA, m.user);
   else if (m.type === 'follow') addApples(CONFIG.MELE_PER_FOLLOW, m.user);
   else if (m.type === 'like') { G.likeAcc += Math.max(1, m.count | 0); let k = 0; while (G.likeAcc >= CONFIG.LIKE_PER_PREMIO) { G.likeAcc -= CONFIG.LIKE_PER_PREMIO; k++; } if (k) addApples(k * CONFIG.MELE_PER_PREMIO_LIKE, '❤️ ' + (k * CONFIG.LIKE_PER_PREMIO) + ' like', false); $('likes').textContent = G.likeAcc + '/' + CONFIG.LIKE_PER_PREMIO; }
@@ -303,7 +315,7 @@ function render() {
   stars.forEach(o => { g.globalAlpha = .25 + .5 * o.z * (.4 + sp01); g.fillStyle = sp01 > .3 ? c3 : '#8d88d8'; g.fillRect(o.x * SW, o.y * SH, U * .5 * o.z, U * (.5 + sp01 * 7) * o.z); }); g.globalAlpha = 1;
   // tremolio e battito a tempo di musica
   g.save(); const k = 1 + G.beat * .007; g.translate(SW / 2 + (Math.random() - .5) * G.shake * U * 2.2, BY + bh / 2 + (Math.random() - .5) * G.shake * U * 2.2); g.scale(k, k); g.translate(-SW / 2, -(BY + bh / 2));
-  if (S.turbo || G.beat > .05) { g.save(); g.shadowColor = S.turbo ? 'hsl(' + ((G.t * 260) % 360) + ',100%,65%)' : c1; g.shadowBlur = U * (S.turbo ? 7 : 4 * G.beat); g.fillStyle = S.turbo ? g.shadowColor : c2; rr(BX - pad * 1.6, BY - pad * 1.6, bw + pad * 3.2, bh + pad * 3.2, CS * .75); g.fill(); g.restore(); }
+  if (QUALITA.ora === 'alta' && (S.turbo || G.beat > .05)) { g.save(); g.shadowColor = S.turbo ? 'hsl(' + ((G.t * 260) % 360) + ',100%,65%)' : c1; g.shadowBlur = U * (S.turbo ? 7 : 4 * G.beat); g.fillStyle = S.turbo ? g.shadowColor : c2; rr(BX - pad * 1.6, BY - pad * 1.6, bw + pad * 3.2, bh + pad * 3.2, CS * .75); g.fill(); g.restore(); }
   // tabellone
   g.fillStyle = '#3d3878'; rr(BX - pad * 1.4, BY - pad * 1.4, bw + pad * 2.8, bh + pad * 2.8, CS * .7); g.fill();
   g.fillStyle = '#14122b'; rr(BX - pad * .5, BY - pad * .5, bw + pad, bh + pad, CS * .45); g.fill();
@@ -330,7 +342,7 @@ function render() {
   const dx = px(cell(0)) - px(cell(1)), dy = py(cell(0)) - py(cell(1)), ang = Math.atan2(dy, dx), R = CS * .52 * S.gulp;
   // scia della testa quando corre (motion blur a copie)
   S.trail.unshift([hx, hy]); if (S.trail.length > 7) S.trail.pop();
-  if (S.speed > 13) for (let q = S.trail.length - 1; q > 0; q--) { g.globalAlpha = .28 * (1 - q / 7); g.beginPath(); g.arc(S.trail[q][0], S.trail[q][1], R * (1.5 - q * .1), 0, 7); g.fillStyle = c3; g.fill(); } g.globalAlpha = 1;
+  if (S.speed > 13 && QUALITA.ora !== 'bassa') for (let q = S.trail.length - 1; q > 0; q--) { g.globalAlpha = .28 * (1 - q / 7); g.beginPath(); g.arc(S.trail[q][0], S.trail[q][1], R * (1.5 - q * .1), 0, 7); g.fillStyle = c3; g.fill(); } g.globalAlpha = 1;
   // onde d'urto del morso e della crescita
   rings.forEach(o => { const u = o.t / .4; g.strokeStyle = o.grow ? c3 : '#fff'; g.globalAlpha = 1 - u; g.lineWidth = CS * .12 * (1 - u) + 1; g.beginPath(); g.arc(o.x, o.y, CS * (.4 + easeOut(u) * (o.grow ? 1.5 : 1.1)), 0, 7); g.stroke(); }); g.globalAlpha = 1;
   g.save(); g.translate(hx, hy); g.rotate(ang);
@@ -352,7 +364,9 @@ function render() {
 function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function apple(x, y, r, rot) { if (r <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.arc(-r * .28, 0, r * .82, 0, 7); g.arc(r * .28, 0, r * .82, 0, 7); g.fillStyle = '#7a1410'; g.fill(); g.beginPath(); g.arc(-r * .26, 0, r * .7, 0, 7); g.arc(r * .26, 0, r * .7, 0, 7); g.fillStyle = '#ef3b2d'; g.fill(); g.beginPath(); g.arc(-r * .38, -r * .25, r * .2, 0, 7); g.fillStyle = '#ffb3a8'; g.fill(); g.strokeStyle = '#5a3a1e'; g.lineWidth = r * .16; g.beginPath(); g.moveTo(0, -r * .6); g.lineTo(r * .1, -r * 1.05); g.stroke(); g.beginPath(); g.ellipse(r * .42, -r * .95, r * .34, r * .17, -.5, 0, 7); g.fillStyle = '#55c23a'; g.fill(); g.restore(); }
 let last = 0, running = true;
-function loop(ms) { const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; if (running) { if (!G.pausa) step(dt); render(); } requestAnimationFrame(loop); }
+function loop(ms) { const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; if (running) { if (!G.pausa) step(dt); render();
+    // qualità automatica: se per un po' va a scatti, la abbasso di un gradino
+    if (CONF.q === 'auto' && !document.hidden && G.t > 4 && dt > 0) { QUALITA.somma += dt; if (++QUALITA.n >= 90) { QUALITA.lenti = QUALITA.somma / QUALITA.n > 1 / 28 ? QUALITA.lenti + 1 : 0; QUALITA.n = QUALITA.somma = 0; if (QUALITA.lenti >= 2 && QUALITA.auto !== 'bassa') { QUALITA.auto = QUALITA.auto === 'alta' ? 'media' : 'bassa'; QUALITA.lenti = 0; applicaConf(); } } } } requestAnimationFrame(loop); }
 
 /* ---------- due modalità: link con #c= = gioco vero; senza = pannello con prova ---------- */
 $('snd').addEventListener('click', audio);
@@ -367,10 +381,16 @@ const GIOCO = location.hash.startsWith('#c=') || !!CFG, PANNELLO = !GIOCO, SALVA
 document.body.classList.add(GIOCO ? 'gioco' : 'pannello'); document.title = GIOCO ? 'Il Serpente Mangia Mele' : 'Pannello - Il Serpente Mangia Mele';
 resize(); try { new ResizeObserver(resize).observe($('gioco')); } catch (e) { }
 
-// regolazioni (musica, effetti, velocità)
-const CONF = Object.assign({ vm: Math.round(CONFIG.VOLUME_MUSICA * 100), ve: Math.round(CONFIG.VOLUME_EFFETTI * 100), vel: CONFIG.VELOCITA }, leggiLS('serpente-conf') || {});
-function applicaConf(v) { if (v) { for (const k of ['vm', 've', 'vel']) if (isFinite(+v[k])) CONF[k] = +v[k]; try { localStorage.setItem('serpente-conf', JSON.stringify(CONF)); } catch (e) { } }
-  CONFIG.VOLUME_MUSICA = clamp(CONF.vm / 100, 0, 1); CONFIG.VOLUME_EFFETTI = clamp(CONF.ve / 100, 0, 1); CONFIG.VELOCITA = clamp(CONF.vel, 3, 14); if (MUSG) MUSG.gain.value = CONFIG.VOLUME_MUSICA; if (FXG) FXG.gain.value = CONFIG.VOLUME_EFFETTI; }
+// regolazioni
+const BASE = { vm: Math.round(CONFIG.VOLUME_MUSICA * 100), ve: Math.round(CONFIG.VOLUME_EFFETTI * 100), vel: CONFIG.VELOCITA, part: Math.round(CONFIG.PARTENZA * 100), diff: 100, alza: 0, auto: false, q: 'auto', mega: 'PIOGGIA DI MELE' };
+const CONF = Object.assign({}, BASE, leggiLS('serpente-conf') || {});
+function applicaConf(v) {
+  if (v) { for (const k in BASE) { if (!(k in v)) continue; const d = BASE[k], x = v[k]; if (typeof d === 'number') { if (isFinite(+x)) CONF[k] = +x; } else if (typeof d === 'boolean') CONF[k] = !!x; else CONF[k] = String(x).slice(0, 16); } try { localStorage.setItem('serpente-conf', JSON.stringify(CONF)); } catch (e) { } }
+  CONFIG.VOLUME_MUSICA = clamp(CONF.vm / 100, 0, 1); CONFIG.VOLUME_EFFETTI = clamp(CONF.ve / 100, 0, 1); CONFIG.VELOCITA = clamp(CONF.vel, 3, 14); CONFIG.PARTENZA = clamp(CONF.part, 30, 90) / 100; if (MUSG) MUSG.gain.value = CONFIG.VOLUME_MUSICA; if (FXG) FXG.gain.value = CONFIG.VOLUME_EFFETTI;
+  $('leg').style.marginTop = 'calc(var(--u) * ' + (-clamp(CONF.alza, 0, 200) / 10.8) + ')';
+  const q = ['alta', 'media', 'bassa'].includes(CONF.q) ? CONF.q : CONF.q === 'auto' ? QUALITA.auto : 'alta'; if (q !== QUALITA.ora) { QUALITA.ora = q; resize(); }
+  if (S) hud(false);
+}
 applicaConf(); addEventListener('pointerup', () => applicaConf());
 
 // comandi: dai pulsanti del pannello (prova) oppure a distanza (gioco in LIVE Studio)
@@ -477,8 +497,8 @@ function avviaPannello() {
   $('apri').onclick = () => window.open((SU_GITHUB ? LINK_BASE : location.href.split('#')[0]) + '#c=' + b64(), '_blank');
   document.querySelectorAll('[data-p]').forEach(b => { b.onclick = () => comando(JSON.parse(b.dataset.p)); });
   document.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { if (b.dataset.sicuro && !b.dataset.ok) { const t = b.textContent; b.dataset.ok = 1; b.textContent = 'Premi ancora'; setTimeout(() => { delete b.dataset.ok; b.textContent = t; }, 3500); return; } delete b.dataset.ok; remoto(JSON.parse(b.dataset.l)); }; });
-  let tc; document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; el.value = CONF[k]; const mostra = () => { el.nextElementSibling.textContent = el.value; }; mostra();
-    el.oninput = () => { mostra(); comando({ c: 'conf', v: { [k]: +el.value } }); clearTimeout(tc); if (P && can) tc = setTimeout(() => remoto({ c: 'conf', v: Object.assign({}, CONF) }), 900); }; });
+  let tc; document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k, sp = el.type === 'checkbox'; if (sp) el.checked = !!CONF[k]; else el.value = CONF[k]; const mostra = () => { if (el.type === 'range') el.nextElementSibling.textContent = el.value; }; mostra();
+    el.oninput = () => { mostra(); comando({ c: 'conf', v: { [k]: sp ? el.checked : el.type === 'range' ? +el.value : el.value } }); clearTimeout(tc); if (P && can) tc = setTimeout(() => remoto({ c: 'conf', v: Object.assign({}, CONF) }), 900); }; });
   aggiorna();
 }
 // lo schermo non deve spegnersi durante la LIVE (telefono)
