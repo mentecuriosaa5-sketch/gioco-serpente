@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;background:#0b0a14;overflow:hidden;touch-action:m
 <div id="stage">
   <canvas id="c"></canvas>
   <div id="hud">
-    <div id="leg"><span>🌹 Rosa = 5 🍎</span><span>🍩 Ciambella = 150 🍎</span><span>🎁 ogni moneta = 5 🍎</span><span>➕ Follow = 10 🍎</span><span>❤️ ×100 = 2 🍎</span></div>
+    <div id="leg"><span>🌹 Rosa = 5 🍎</span><span>🍩 Ciambella = 150 🍎</span><span>🎁 ogni moneta = 5 🍎</span><span>➕ Follow = 10 🍎</span><span>❤️ ×100 = 2 🍎</span><span>🏠 = regalo della casa</span></div>
     <div id="row"><div class="st">LIVELLO <b id="lv">1</b></div><div class="st">SERPENTE <span id="pct">70%</span></div><div class="st">🏆 <b id="done">0</b></div></div>
     <div id="bar"><i id="barI"></i></div>
     <div id="under"><div>Prossimo pezzo: <b id="need">0/1</b> 🍎</div><div>❤️ <b id="likes">0/100</b></div></div>
@@ -185,7 +185,7 @@ const MEL = [[76, 79, 76, 72, 74, 76, 79, 0], [81, 79, 76, 72, 74, 76, 72, 0], [
 const ROOT = [48, 45, 41, 43], MINOR = [0, 1, 0, 0], hz = m => 440 * Math.pow(2, (m - 69) / 12);
 const MU = { step: 0, next: 0, bpm: 108 };
 function musicTick() {
-  if (!audioOn() || CONFIG.VOLUME_MUSICA <= 0) return; const now = AC.currentTime; if (MU.next < now - .3) MU.next = now + .05;
+  if (!audioOn()) return; const now = AC.currentTime; if (MU.next < now - .3) MU.next = now + .05;
   while (MU.next < now + .12) {
     const st = MU.step, bar = (st >> 4) % 8, pos = st & 15, d = MU.next - now, sp = 60 / MU.bpm / 4, hot = MU.bpm > 138;
     if (!(pos & 1)) { const m = MEL[bar][pos >> 1]; if (m) tone(hz(m), sp * 1.8, 'square', .05, null, d, MUSG); tone(hz(ROOT[bar % 4] + ((pos >> 1) & 1 ? 12 : 0)), sp * 1.7, 'triangle', .13, null, d, MUSG); }
@@ -352,14 +352,32 @@ function connect() {
   if (!MIO_SERVER) return false;
   try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws'); } catch (e) { return false; }
   ws.onopen = () => { live = true; $('test').classList.remove('on'); };
-  ws.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } if (m.type === 'hello') { if (m.stato && !G.booted) { G.booted = true; load(m.stato); newLevel(false); } } else onEvent(m); };
+  ws.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } if (m.type === 'hello') { if (m.stato && !G.booted) { G.booted = true; load(m.stato); newLevel(false); } } else if (m.type === 'cmd') comando(m); else onEvent(m); };
   ws.onclose = () => { ws = null; if (live) setTimeout(connect, 2000); else $('test').classList.add('on'); };
   return true;
+}
+// comandi dal pannello di controllo del PC
+function comando(m) {
+  if (m.cmd === 'reset') { G.level = 1; G.done = 0; G.top = {}; G.likeAcc = 0; S = null; newLevel(false); save(); }
+  else if (m.cmd === 'prossimo') { if (G.phase === 'play') { G.level++; newLevel(true); save(); } }
+  else if (m.cmd === 'volume') { CONFIG.VOLUME_MUSICA = clamp(+m.musica || 0, 0, 1); CONFIG.VOLUME_EFFETTI = clamp(+m.effetti || 0, 0, 1); if (MUSG) MUSG.gain.value = CONFIG.VOLUME_MUSICA; if (FXG) FXG.gain.value = CONFIG.VOLUME_EFFETTI; }
 }
 // 2) collegamento diretto dal telefono, senza PC, tramite Euler Stream
 let EU = null, ews = null, euT = 0, euSeen = new Set(), euLog = [];
 try { EU = JSON.parse(localStorage.getItem('serpente-euler') || 'null'); } catch (e) { }
-const stat = t => { $('stat').textContent = t; $('stat').classList.toggle('on', !!t); $('cfgMsg').textContent = t; };
+try { const h = location.hash.match(/^#c=(.+)$/); if (h) { const c = JSON.parse(decodeURIComponent(escape(atob(h[1])))); if (c.u && c.k) { EU = { user: c.u, key: c.k, t: c.t || '' }; try { localStorage.setItem('serpente-euler', JSON.stringify(EU)); } catch (e) { } } history.replaceState(null, '', location.pathname); } } catch (e) { }
+// pannello online: i comandi arrivano da un canale privato, lo stato torna indietro
+let relES = null, relLast = '', euStato = 'in attesa';
+function relay() {
+  if (!EU || !EU.t || IN_CLAUDE || MIO_SERVER) return; if (relES) relES.close();
+  try { relES = new EventSource('https://ntfy.sh/' + encodeURIComponent(EU.t) + '/sse'); } catch (e) { return; }
+  relES.onmessage = e => { try { const m = JSON.parse(JSON.parse(e.data).message); if (m.type === 'cmd') { if (m.cmd === 'ping') sendStato(true); else { comando(m); sendStato(true); } } else if (m.prova) onEvent(m); } catch (err) { } };
+}
+function sendStato(force) {
+  if (!EU || !EU.t || IN_CLAUDE || MIO_SERVER) return; const st = JSON.stringify({ tiktok: euStato, user: EU.user, level: G.level, done: G.done, pct: S ? Math.floor(S.len / N * 100) : 0 });
+  if (!force && st === relLast) return; relLast = st; try { fetch('https://ntfy.sh/' + encodeURIComponent(EU.t) + '-s', { method: 'POST', body: st }).catch(() => { }); } catch (e) { }
+}
+const stat = t => { $('stat').textContent = t; $('stat').classList.toggle('on', !!t); $('cfgMsg').textContent = t; if (t) { const n = /Collegamento a @/.test(t) ? euStato : t; if (n !== euStato) { euStato = n; sendStato(); } } };
 const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
 const CHIUSURE = { 4005: 'La LIVE è finita.', 4006: 'Nessun evento da un po\': ricollego.', 4400: 'Nome utente o chiave non validi.', 4401: 'Chiave di Euler non valida.', 4403: 'La chiave non ha il permesso per questo profilo.', 4404: 'Non sei in LIVE in questo momento: riprovo tra poco.', 4429: 'Troppi collegamenti: aspetto un minuto.', 4555: 'Collegamento scaduto dopo 8 ore: ricollego.' };
 function euHandle(m) {
@@ -383,7 +401,7 @@ function connectEuler() {
   ews.onmessage = ev => {
     if (typeof ev.data !== 'string') { stat('Dati in un formato non previsto: dillo a Claude.'); return; }
     let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
-    if (!ok) { ok = true; live = true; stat(''); $('cfg').classList.remove('on'); $('gear').classList.remove('on'); $('test').classList.remove('on'); toast('✅ Collegato a @' + EU.user, 0); }
+    if (!ok) { ok = true; live = true; euStato = 'collegato'; sendStato(); stat(''); $('cfg').classList.remove('on'); $('gear').classList.remove('on'); $('test').classList.remove('on'); toast('✅ Collegato a @' + EU.user, 0); }
     (d.messages || (Array.isArray(d) ? d : [d])).forEach(m => { try { euHandle(m); } catch (e) { } });
   };
   ews.onclose = ev => { ews = null; live = false; const c = ev.code, fermo = c === 4400 || c === 4401 || c === 4403; stat((CHIUSURE[c] || 'Collegamento chiuso (codice ' + c + '): riprovo.')); if (fermo) { $('gear').classList.add('on'); return; } euT = setTimeout(connectEuler, c === 4429 ? 60000 : c === 4404 ? 15000 : 5000); };
@@ -393,7 +411,7 @@ function openCfg() { $('cfgU').value = EU ? EU.user : ''; $('cfgK').value = EU ?
 $('gear').addEventListener('click', openCfg);
 $('cfgX').addEventListener('click', () => { $('cfg').classList.remove('on'); if (!live) $('test').classList.add('on'); });
 $('cfgDel').addEventListener('click', () => { EU = null; try { localStorage.removeItem('serpente-euler'); } catch (e) { } clearTimeout(euT); if (ews) { ews.onclose = null; ews.close(); ews = null; } live = false; stat('Scollegato.'); $('gear').classList.add('on'); });
-$('cfgF').addEventListener('submit', e => { e.preventDefault(); const user = $('cfgU').value.trim().replace(/^@/, ''), key = $('cfgK').value.trim(); if (!user || !key) { $('cfgMsg').textContent = 'Servono tutti e due i campi.'; return; } EU = { user, key }; try { localStorage.setItem('serpente-euler', JSON.stringify(EU)); } catch (e) { } audio(); wake(); connectEuler(); });
+$('cfgF').addEventListener('submit', e => { e.preventDefault(); const user = $('cfgU').value.trim().replace(/^@/, ''), key = $('cfgK').value.trim(); if (!user || !key) { $('cfgMsg').textContent = 'Servono tutti e due i campi.'; return; } EU = { user, key, t: EU && EU.t || '' }; try { localStorage.setItem('serpente-euler', JSON.stringify(EU)); } catch (e) { } audio(); wake(); connectEuler(); });
 { let lp = 0; $('leg').style.pointerEvents = 'auto'; const st = () => { lp = setTimeout(() => { if (!MIO_SERVER && !IN_CLAUDE) openCfg(); }, 1000); }, en = () => clearTimeout(lp); ['pointerdown'].forEach(v => $('leg').addEventListener(v, st)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(v => $('leg').addEventListener(v, en)); }
 // lo schermo non deve spegnersi durante la LIVE
 let WL = null; async function wake() { try { if (navigator.wakeLock && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) { } }
@@ -402,6 +420,7 @@ addEventListener('pointerup', wake);
 function boot(hot) {
   let st = hot && hot.level != null ? hot : null; if (!st) { try { st = JSON.parse(localStorage.getItem('serpente-mele') || 'null'); } catch (e) { } }
   load(st); newLevel(false); audio();
+  relay();
   if (!connect()) { if (!IN_CLAUDE && EU) connectEuler(); else { $('test').classList.add('on'); if (!IN_CLAUDE) $('gear').classList.add('on'); } }
   try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ level: G.level, done: G.done, likeAcc: G.likeAcc, top: G.top })); } catch (e) { }
   requestAnimationFrame(loop);
