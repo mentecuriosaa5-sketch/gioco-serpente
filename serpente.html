@@ -63,6 +63,23 @@ html,body{margin:0;height:100%;background:#0b0a14;overflow:hidden;touch-action:m
 #cfg button{font:inherit;font-weight:900;border:0;border-radius:.7em;padding:.8em 1em;margin:1em .4em 0 0;background:#8dff5a;color:#16142b;cursor:pointer}
 #cfg button.s{background:#3d3878;color:#fff}
 #cfgMsg{color:#ffd23f!important;font-weight:800;min-height:2.6em}
+#gioco{position:fixed;inset:0;overflow:hidden}
+#pan{display:none}
+body.pannello{overflow:hidden}
+body.pannello #gioco{position:absolute;left:0;top:0;bottom:0;width:min(46vw,56.25vh);right:auto;background:#0b0a14}
+body.pannello #pan{display:block;position:absolute;top:0;bottom:0;right:0;left:min(46vw,56.25vh);overflow:auto;padding:18px 22px 40px;box-sizing:border-box;background:#12102a;color:#fff;font:16px/1.4 system-ui,Segoe UI,sans-serif}
+@media (max-width:820px){html,body.pannello{height:auto;overflow:auto}body.pannello #gioco{position:relative;width:100%;height:78vh}body.pannello #pan{position:static;padding:16px}}
+#pan h1{font-size:24px;margin:0 0 6px;color:#8dff5a}
+#pan h2{font-size:15px;margin:0 0 10px;color:#ffd23f;text-transform:uppercase;letter-spacing:.04em}
+#pan section{background:#1d1b3a;border:1px solid #3d3878;border-radius:14px;padding:14px 16px;margin:14px 0}
+#pan p{color:#b8b4e8;font-size:14px;margin:8px 0 0}
+#pan .riga{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#pan button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 13px;background:#fff;color:#16142b;cursor:pointer}
+#pan button.p{background:#8dff5a}#pan button.r{background:#ff8f7a}#pan button:disabled{opacity:.4;cursor:default}
+#pan label.c{display:block;font-weight:700;margin:8px 0}
+#pan label.c input{display:block;margin-top:4px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #5a55a8;background:#12102a;color:#fff;width:min(320px,100%);box-sizing:border-box}
+#pan label.v{display:flex;align-items:center;gap:10px;margin:6px 0}#pan label.v input{flex:0 1 220px}#pan label.v b{min-width:2.5em}
+#lk,#st{margin-top:8px;font-weight:700;min-height:1.4em}#pan .ok{color:#8dff5a}#pan .no{color:#ff9f6b}
 #test{position:absolute;left:0;right:0;bottom:1.2%;text-align:center;pointer-events:auto;font-family:system-ui,sans-serif;font-weight:800;font-size:calc(var(--u)*2.3);display:none}
 #test.on{display:block}
 #test p{margin:0 0 .4em;background:#000a;display:inline-block;padding:.2em .8em;border-radius:1em}
@@ -72,7 +89,7 @@ html,body{margin:0;height:100%;background:#0b0a14;overflow:hidden;touch-action:m
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="gioco"><div id="stage">
   <canvas id="c"></canvas>
   <div id="hud">
     <div id="leg"><span>🌹 Rosa = 5 🍎</span><span>🍩 Ciambella = 150 🍎</span><span>🎁 ogni moneta = 5 🍎</span><span>➕ Follow = 10 🍎</span><span>❤️ ×100 = 2 🍎</span><span>🏠 = regalo della casa</span></div>
@@ -87,20 +104,15 @@ html,body{margin:0;height:100%;background:#0b0a14;overflow:hidden;touch-action:m
     <button id="snd">🔊 Tocca per attivare l'audio</button>
     <div id="fade"></div>
     <div id="stat"></div>
-    <button id="gear">⚙️ Collega la LIVE</button>
-    <div id="cfg"><form id="cfgF">
-      <h3>COLLEGA LA TUA LIVE</h3>
-      <label for="cfgU">Nome utente TikTok (senza @)</label><input id="cfgU" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="es. lamentecuriosaa">
-      <label for="cfgK">Chiave di Euler Stream</label><input id="cfgK" type="password" autocomplete="off" placeholder="incolla qui la chiave">
-      <p>La chiave resta salvata solo su questo telefono. Per riaprire questa schermata durante il gioco tieni premuto un secondo sulla legenda in alto.</p>
-      <p id="cfgMsg"></p>
-      <button type="submit">Salva e collega</button><button type="button" class="s" id="cfgX">Prova senza collegare</button><button type="button" class="s" id="cfgDel">Scollega</button>
-    </form></div>
-    <div id="test"><p>MODALITÀ PROVA · azioni finte</p><br>
-      <button data-a="like">100 like</button><button data-a="follow">Follow</button><button data-a="g1">Rosa</button><button data-a="g10">Regalo da 10</button><button data-a="g30">Ciambella</button><button data-a="g199">Regalo da 199</button><button class="r" data-a="reset">Azzera</button>
-    </div>
   </div>
 </div>
+</div>
+<div id="pan"><h1>Il Serpente Mangia Mele</h1>
+<section><h2>Prova il gioco qui accanto</h2><div class="riga"><button data-p='{"c":"like"}'>100 like</button><button data-p='{"c":"follow"}'>Follow</button><button data-p='{"c":"regalo","n":1}'>Rosa (1)</button><button data-p='{"c":"regalo","n":10}'>Regalo da 10</button><button data-p='{"c":"regalo","n":30}'>Ciambella (30)</button><button data-p='{"c":"regalo","n":199}'>Regalo da 199</button></div><div class="riga"><button data-p='{"c":"avanti"}'>Livello dopo</button><button data-p='{"c":"pausa"}'>Pausa</button><button class="r" data-p='{"c":"azzera"}'>Ricomincia da 1</button></div><p>Questa è solo una prova: non tocca il gioco in LIVE Studio. Le prove arrivano con un nome a caso seguito da 🏠.</p></section>
+<section><h2>1. Crea il tuo link</h2><form id="f"><label class="c">Nome utente TikTok, senza @<input id="u" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="c">Chiave di Euler Stream<input id="k" type="password" autocomplete="off"></label><p id="kn">La trovi su eulerstream.com. Resta salvata solo in questo browser e dentro il tuo link.</p><div class="riga"><button class="p">Crea il link</button><button type="button" id="copia" disabled>Copia il link</button><button type="button" id="apri" disabled>Apri il gioco vero</button></div></form><div id="lk"></div></section>
+<section><h2>2. Mettilo in LIVE Studio</h2><p>Aggiungi una sorgente Link, incolla, 1080 x 1920. Lo fai una volta sola. Il link contiene la tua chiave: non mostrarlo in diretta e non mandarlo a nessuno. Chiudi le altre schede con il gioco vero, altrimenti si collega due volte.</p></section>
+<section><h2>3. Controlla il gioco in LIVE Studio</h2><div class="riga"><button class="p" data-l='{"c":"ping"}'>Controlla se è collegato</button><button data-l='{"c":"regalo","n":1}'>Rosa di prova</button><button data-l='{"c":"pausa"}'>Pausa / riprendi</button><button data-l='{"c":"avanti"}'>Livello dopo</button><button class="r" data-sicuro="1" data-l='{"c":"azzera"}'>Azzera tutto</button></div><div id="st"></div></section>
+<section><h2>Regolazioni</h2><label class="v">Musica<input type="range" min="0" max="100" data-k="vm"><b></b></label><label class="v">Effetti<input type="range" min="0" max="100" data-k="ve"><b></b></label><label class="v">Velocità serpente<input type="range" min="3" max="14" step="1" data-k="vel"><b></b></label></section></div>
 <script>
 /* ================== IMPOSTAZIONI (si possono cambiare) ================== */
 const CONFIG = {
@@ -130,12 +142,12 @@ const PAL = [['#4fd13a', '#2c8f2a', '#c8ff5a'], ['#ff9f3a', '#c96a12', '#ffe08a'
 const stage = $('stage'), cv = $('c'), g = cv.getContext('2d');
 let SW = 0, SH = 0, DPR = 1, U = 4, BX = 0, BY = 0, CS = 10;
 function resize() {
-  const w = innerWidth, h = innerHeight; SH = Math.min(h, w * 16 / 9); SW = SH * 9 / 16; U = SW / 100;
+  const rc = document.getElementById('gioco').getBoundingClientRect(), w = Math.max(60, rc.width || innerWidth), h = Math.max(100, rc.height || innerHeight); SH = Math.min(h, w * 16 / 9); SW = SH * 9 / 16; U = SW / 100;
   stage.style.width = SW + 'px'; stage.style.height = SH + 'px'; stage.style.setProperty('--u', U + 'px');
   DPR = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(SW * DPR); cv.height = Math.round(SH * DPR);
   CS = Math.min(SW * .86 / W, SH * .48 / H); BX = (SW - CS * W) / 2; BY = SH * .255;
 }
-addEventListener('resize', resize); resize();
+addEventListener('resize', resize);
 
 /* ---------- percorso: un giro che passa da tutte le caselle, diverso a ogni livello ---------- */
 function makeCycle() {
@@ -200,7 +212,7 @@ function musicTick() {
 
 /* ---------- partita ---------- */
 const G = { level: 1, done: 0, top: {}, likeAcc: 0, phase: 'play', phT: 0, t: 0, beat: 0, shake: 0, flash: 0 };
-let S = null, parts = [], rings = [], ws = null, live = false;
+let S = null, parts = [], rings = [], ws = null;
 const stars = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), z: rnd(.3, 1) }));
 const px = c => BX + (c % W + .5) * CS, py = c => BY + (((c / W) | 0) + .5) * CS;
 const needNow = () => { const p = S.len / N; let base = 1; for (const [lim, n] of CONFIG.MELE_PER_PEZZO) { base = n; if (p < lim) break; } return Math.ceil(base * (1 + CONFIG.AUMENTO_A_LIVELLO * (G.level - 1))); };
@@ -249,7 +261,7 @@ function complete() {
   for (let i = 0; i < 90; i++) parts.push({ x: rnd(BX, BX + CS * W), y: BY - rnd(0, SH * .2), vx: rnd(-1, 1) * CS, vy: rnd(3, 8) * CS, t: -rnd(0, .8), life: rnd(1.6, 2.8), col: pick(['#ffd23f', '#ff5fa2', '#3ac8e6', '#8dff5a', '#fff']), r: rnd(.1, .18), conf: 1 });
   G.level++; save();
 }
-function save() { const st = { level: G.level, done: G.done, likeAcc: G.likeAcc, top: Object.fromEntries(Object.entries(G.top).sort((a, b) => b[1] - a[1]).slice(0, 20)) }; if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'save', stato: st })); else { try { localStorage.setItem('serpente-mele', JSON.stringify(st)); } catch (e) { } } }
+function save() { const st = { level: G.level, done: G.done, likeAcc: G.likeAcc, top: Object.fromEntries(Object.entries(G.top).sort((a, b) => b[1] - a[1]).slice(0, 20)) }; if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'save', stato: st })); else { try { localStorage.setItem(SALVA, JSON.stringify(st)); } catch (e) { } } }
 function load(st) { if (!st) return; G.level = Math.max(1, st.level | 0); G.done = st.done | 0; G.likeAcc = st.likeAcc | 0; G.top = st.top || {}; }
 
 /* ---------- ciclo ---------- */
@@ -279,7 +291,7 @@ function step(dt) {
   G.beat *= Math.exp(-7 * dt); G.shake *= Math.exp(-5 * dt); G.flash *= Math.exp(-4.5 * dt);
   stars.forEach(o => { o.y += dt * (.02 + sp01 * .5) * o.z; if (o.y > 1) { o.y -= 1; o.x = Math.random(); } });
   for (let i = rings.length - 1; i >= 0; i--) { rings[i].t += dt; if (rings[i].t > .4) rings.splice(i, 1); }
-  $('snd').classList.toggle('on', !live && !audioOn());
+  $('snd').classList.toggle('on', (PANNELLO || 'ontouchstart' in window) && !audioOn());
   for (let i = S.bulges.length - 1; i >= 0; i--) { const b = S.bulges[i]; b.d += dt * 20; if (b.d > Math.min(26, S.len - 2)) S.bulges.splice(i, 1); }
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t < 0) continue; p.x += p.vx * dt; p.y += p.vy * dt; if (p.rain) { } else if (!p.conf) p.vy += CS * 22 * dt; else p.vx += Math.sin(p.t * 6 + i) * CS * dt * 4; if (p.t > p.life) parts.splice(i, 1); }
   S.tongue = (G.t % 2.6) < .22 ? Math.sin((G.t % 2.6) / .22 * Math.PI) : 0;
@@ -333,99 +345,153 @@ function render() {
   // mele in attesa
   if (S.queue > 0) { g.font = '900 ' + (U * 3) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.lineWidth = U * .9; g.strokeStyle = '#0b0a14'; const tx = '+' + S.queue.toLocaleString('it-IT') + ' mele in arrivo'; g.strokeText(tx, SW / 2, BY + bh - CS * .5); g.fillStyle = '#ffd23f'; g.fillText(tx, SW / 2, BY + bh - CS * .5); }
   if (S.turbo) { g.font = '900 ' + (U * 3.6) + 'px "Arial Black",system-ui,sans-serif'; g.textAlign = 'right'; g.lineWidth = U; g.strokeStyle = '#0b0a14'; g.strokeText('⚡ TURBO', BX + bw - CS * .3, BY + CS * 1.1); g.fillStyle = 'hsl(' + ((G.t * 260) % 360) + ',100%,70%)'; g.fillText('⚡ TURBO', BX + bw - CS * .3, BY + CS * 1.1); }
+  if (G.pausa) { g.font = '900 ' + (U * 9) + 'px "Arial Black",system-ui,sans-serif'; g.textAlign = 'center'; g.lineWidth = U * 1.6; g.strokeStyle = '#0b0a14'; g.strokeText('PAUSA', SW / 2, BY + bh / 2); g.fillStyle = '#fff'; g.fillText('PAUSA', SW / 2, BY + bh / 2); }
   if (G.flash > .01) { g.fillStyle = 'rgba(255,255,255,' + Math.min(.8, G.flash) + ')'; rr(BX - pad * .5, BY - pad * .5, bw + pad, bh + pad, CS * .45); g.fill(); }
   g.restore();
 }
 function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function apple(x, y, r, rot) { if (r <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.arc(-r * .28, 0, r * .82, 0, 7); g.arc(r * .28, 0, r * .82, 0, 7); g.fillStyle = '#7a1410'; g.fill(); g.beginPath(); g.arc(-r * .26, 0, r * .7, 0, 7); g.arc(r * .26, 0, r * .7, 0, 7); g.fillStyle = '#ef3b2d'; g.fill(); g.beginPath(); g.arc(-r * .38, -r * .25, r * .2, 0, 7); g.fillStyle = '#ffb3a8'; g.fill(); g.strokeStyle = '#5a3a1e'; g.lineWidth = r * .16; g.beginPath(); g.moveTo(0, -r * .6); g.lineTo(r * .1, -r * 1.05); g.stroke(); g.beginPath(); g.ellipse(r * .42, -r * .95, r * .34, r * .17, -.5, 0, 7); g.fillStyle = '#55c23a'; g.fill(); g.restore(); }
 let last = 0, running = true;
-function loop(ms) { const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; if (running) { step(dt); render(); } requestAnimationFrame(loop); }
+function loop(ms) { const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; if (running) { if (!G.pausa) step(dt); render(); } requestAnimationFrame(loop); }
 
-/* ---------- collegamento al server (TikTok) e modalità prova ---------- */
-const NOMI = ['Prova_Mario', 'Prova_Giulia', 'Prova_Luca', 'Prova_Sara', 'Prova_Ciro', 'Prova_Anna'];
+/* ---------- due modalità: link con #c= = gioco vero; senza = pannello con prova ---------- */
 $('snd').addEventListener('click', audio);
-$('test').addEventListener('click', e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; audio(); if (a === 'reset') { G.level = 1; G.done = 0; G.top = {}; G.likeAcc = 0; S = null; newLevel(false); save(); } else if (a === 'like') onEvent({ type: 'like', count: 100 }); else if (a === 'follow') onEvent({ type: 'follow', user: pick(NOMI) }); else onEvent({ type: 'gift', user: pick(NOMI), coins: +a.slice(1), count: 1 }); });
-addEventListener('keydown', e => { if (e.key === 't' || e.key === 'T') $('test').classList.toggle('on'); });
-const HOST = location.hostname, MIO_SERVER = /^(localhost|127\.0\.0\.1)$/.test(HOST) || /\.trycloudflare\.com$/.test(HOST), IN_CLAUDE = /claude/.test(HOST) || !/^https?:$/.test(location.protocol);
-// 1) collegamento al programma sul PC (AVVIA_SERPENTE.bat)
-function connect() {
-  if (!MIO_SERVER) return false;
-  try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws'); } catch (e) { return false; }
-  ws.onopen = () => { live = true; $('test').classList.remove('on'); };
-  ws.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } if (m.type === 'hello') { if (m.stato && !G.booted) { G.booted = true; load(m.stato); newLevel(false); } } else if (m.type === 'cmd') comando(m); else onEvent(m); };
-  ws.onclose = () => { ws = null; if (live) setTimeout(connect, 2000); else $('test').classList.add('on'); };
-  return true;
-}
-// comandi dal pannello di controllo del PC
+const SU_GITHUB = /\.github\.io$/.test(location.hostname);
+const LINK_BASE = SU_GITHUB ? location.origin + location.pathname : 'https://mentecuriosaa5-sketch.github.io/gioco-serpente/serpente.html';
+const leggiLS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+let CFG = null, avviso = '';
+{ const h = location.hash.match(/^#c=([\w+/=-]+)$/);
+  if (h) { try { CFG = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch (e) { avviso = 'Link non valido: ricopialo dal pannello'; } }
+  else if (navigator.standalone) { const v = leggiLS('serpente-euler'); if (v && v.user && v.key) CFG = { u: v.user, k: v.key, t: v.t || '' }; } }   // icona già salvata sull'iPhone
+const GIOCO = location.hash.startsWith('#c=') || !!CFG, PANNELLO = !GIOCO, SALVA = GIOCO ? 'serpente-mele' : 'serpente-prova';
+document.body.classList.add(GIOCO ? 'gioco' : 'pannello'); document.title = GIOCO ? 'Il Serpente Mangia Mele' : 'Pannello - Il Serpente Mangia Mele';
+resize(); try { new ResizeObserver(resize).observe($('gioco')); } catch (e) { }
+
+// regolazioni (musica, effetti, velocità)
+const CONF = Object.assign({ vm: Math.round(CONFIG.VOLUME_MUSICA * 100), ve: Math.round(CONFIG.VOLUME_EFFETTI * 100), vel: CONFIG.VELOCITA }, leggiLS('serpente-conf') || {});
+function applicaConf(v) { if (v) { for (const k of ['vm', 've', 'vel']) if (isFinite(+v[k])) CONF[k] = +v[k]; try { localStorage.setItem('serpente-conf', JSON.stringify(CONF)); } catch (e) { } }
+  CONFIG.VOLUME_MUSICA = clamp(CONF.vm / 100, 0, 1); CONFIG.VOLUME_EFFETTI = clamp(CONF.ve / 100, 0, 1); CONFIG.VELOCITA = clamp(CONF.vel, 3, 14); if (MUSG) MUSG.gain.value = CONFIG.VOLUME_MUSICA; if (FXG) FXG.gain.value = CONFIG.VOLUME_EFFETTI; }
+applicaConf(); addEventListener('pointerup', () => applicaConf());
+
+// comandi: dai pulsanti del pannello (prova) oppure a distanza (gioco in LIVE Studio)
+const NA = ['mela', 'pera', 'gatto', 'luna', 'pizza', 'sole', 'riccio', 'nuvola', 'biscotto', 'tigre', 'panda', 'stella', 'drago', 'limone', 'fragola', 'lupo'], NB = ['rossa', 'blu', 'felice', 'veloce', 'matto', 'dorato', 'pigro', 'furbo', 'gigante', 'piccolo', 'notturno', 'selvaggio'];
+const nomeProva = () => pick(NA) + '_' + pick(NB) + Math.floor(10 + Math.random() * 990) + ' 🏠';
 function comando(m) {
-  if (m.cmd === 'reset') { G.level = 1; G.done = 0; G.top = {}; G.likeAcc = 0; S = null; newLevel(false); save(); }
-  else if (m.cmd === 'prossimo') { if (G.phase === 'play') { G.level++; newLevel(true); save(); } }
-  else if (m.cmd === 'volume') { CONFIG.VOLUME_MUSICA = clamp(+m.musica || 0, 0, 1); CONFIG.VOLUME_EFFETTI = clamp(+m.effetti || 0, 0, 1); if (MUSG) MUSG.gain.value = CONFIG.VOLUME_MUSICA; if (FXG) FXG.gain.value = CONFIG.VOLUME_EFFETTI; }
+  audio();
+  if (m.c === 'like') onEvent({ type: 'like', count: 100 });
+  else if (m.c === 'follow') onEvent({ type: 'follow', user: nomeProva() });
+  else if (m.c === 'regalo') onEvent({ type: 'gift', user: nomeProva(), coins: clamp(m.n | 0, 1, 50000), count: 1 });
+  else if (m.c === 'avanti') { if (G.phase === 'play') { G.level++; newLevel(true); save(); } }
+  else if (m.c === 'pausa') G.pausa = !G.pausa;
+  else if (m.c === 'azzera') { G.level = 1; G.done = 0; G.top = {}; G.likeAcc = 0; G.pausa = false; S = null; newLevel(false); save(); }
+  else if (m.c === 'conf') applicaConf(m.v);
 }
-// 2) collegamento diretto dal telefono, senza PC, tramite Euler Stream
-let EU = null, ews = null, euT = 0, euSeen = new Set(), euLog = [];
-try { EU = JSON.parse(localStorage.getItem('serpente-euler') || 'null'); } catch (e) { }
-try { const h = location.hash.match(/^#c=(.+)$/); if (h) { const c = JSON.parse(decodeURIComponent(escape(atob(h[1])))); if (c.u && c.k) { EU = { user: c.u, key: c.k, t: c.t || '' }; try { localStorage.setItem('serpente-euler', JSON.stringify(EU)); } catch (e) { } } history.replaceState(null, '', location.pathname); } } catch (e) { }
-// pannello online: i comandi arrivano da un canale privato, lo stato torna indietro
-let relES = null, relLast = '', euStato = 'in attesa';
-function relay() {
-  if (!EU || !EU.t || IN_CLAUDE || MIO_SERVER) return; if (relES) relES.close();
-  try { relES = new EventSource('https://ntfy.sh/' + encodeURIComponent(EU.t) + '/sse'); } catch (e) { return; }
-  relES.onmessage = e => { try { const m = JSON.parse(JSON.parse(e.data).message); if (m.type === 'cmd') { if (m.cmd === 'ping') sendStato(true); else { comando(m); sendStato(true); } } else if (m.prova) onEvent(m); } catch (err) { } };
-}
-function sendStato(force) {
-  if (!EU || !EU.t || IN_CLAUDE || MIO_SERVER) return; const st = JSON.stringify({ tiktok: euStato, user: EU.user, level: G.level, done: G.done, pct: S ? Math.floor(S.len / N * 100) : 0 });
-  if (!force && st === relLast) return; relLast = st; try { fetch('https://ntfy.sh/' + encodeURIComponent(EU.t) + '-s', { method: 'POST', body: st }).catch(() => { }); } catch (e) { }
-}
-const stat = t => { $('stat').textContent = t; $('stat').classList.toggle('on', !!t); $('cfgMsg').textContent = t; if (t) { const n = /Collegamento a @/.test(t) ? euStato : t; if (n !== euStato) { euStato = n; sendStato(); } } };
+
+// TikTok: lettura diretta della LIVE tramite Euler Stream
+const stat = t => { $('stat').textContent = t; $('stat').classList.toggle('on', !!t); };
 const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
-const CHIUSURE = { 4005: 'La LIVE è finita.', 4006: 'Nessun evento da un po\': ricollego.', 4400: 'Nome utente o chiave non validi.', 4401: 'Chiave di Euler non valida.', 4403: 'La chiave non ha il permesso per questo profilo.', 4404: 'Non sei in LIVE in questo momento: riprovo tra poco.', 4429: 'Troppi collegamenti: aspetto un minuto.', 4555: 'Collegamento scaduto dopo 8 ore: ricollego.' };
-function euHandle(m) {
-  const t = String(m.type || m.event || ''), d = m.data || m; euLog.push(t); if (euLog.length > 6) euLog.shift();
-  const u = d.user || {}, name = u.nickname || u.nickName || u.uniqueId || u.displayId || 'Qualcuno';
-  if (/Gift/i.test(t) && !/Broadcast|Restriction|Update|Guide|Prompt|Panel|Notice|Unlock|Progress|Collection|Record|Gallery|Sort/i.test(t)) {
-    const gd = d.giftDetails || d.gift || d.extendedGiftInfo || {}, tipo = num(gd.giftType != null ? gd.giftType : gd.type != null ? gd.type : d.giftType);
-    if (tipo === 1 && !num(d.repeatEnd)) return;                 // serie di regali ancora in corso: conto alla fine
-    onEvent({ type: 'gift', user: name, coins: Math.max(1, num(gd.diamondCount != null ? gd.diamondCount : gd.diamond_count != null ? gd.diamond_count : d.diamondCount)), count: Math.max(1, num(d.repeatCount)) });
-  } else if (/LikeMessage|^like$/i.test(t)) onEvent({ type: 'like', count: Math.max(1, num(d.likeCount != null ? d.likeCount : d.count)) });
-  else if (/SocialMessage|^social$|^follow$/i.test(t)) {
-    const txt = String(d.displayType || (d.common && d.common.displayText && d.common.displayText.key) || (d.common && d.common.method) || '');
-    if (/follow/i.test(t) || /follow/i.test(txt) || num(d.action) === 1) { const id = String(u.userId || u.id || u.uniqueId || name); if (euSeen.has(id)) return; euSeen.add(id); onEvent({ type: 'follow', user: name }); }
+const CHIUSURE = { 4005: 'La LIVE è finita', 4006: 'Nessun evento da un po\', ricollego', 4400: 'Nome utente o chiave non validi', 4401: 'Chiave Euler non valida', 4403: 'La chiave non ha il permesso per questo profilo', 4404: 'Non sei ancora in LIVE, riprovo da solo', 4429: 'Troppi collegamenti: forse il gioco è aperto due volte. Riprovo tra un minuto', 4555: 'Collegamento scaduto, ricollego' };
+const EUL = { w: null, t: 0, ok: false, conta: 0, testo: '', combo: new Map(), follow: new Set(), cambia: null };
+function dico(t, ok) { const cambiato = ok !== EUL.ok; EUL.testo = t; EUL.ok = ok; stat(t); if (ok) setTimeout(() => { if (EUL.ok) stat(''); }, 15000); if (cambiato && EUL.cambia) EUL.cambia(); }
+function eulerAvvia(u, k) {
+  clearTimeout(EUL.t); if (EUL.w) { EUL.w.onclose = null; try { EUL.w.close(); } catch (e) { } } EUL.ok = false; dico('Mi collego a @' + u + '...', false);
+  const dopo = sec => { EUL.t = setTimeout(() => eulerAvvia(u, k), sec * 1000); }; let w;
+  try { w = EUL.w = new WebSocket('wss://ws.eulerstream.com?uniqueId=' + encodeURIComponent(u) + '&apiKey=' + encodeURIComponent(k)); } catch (e) { dico('Collegamento non riuscito, riprovo', false); return dopo(10); }
+  w.onmessage = ev => { if (typeof ev.data !== 'string') return; let d; try { d = JSON.parse(ev.data); } catch (e) { return; } if (!EUL.ok) { dico('Collegato a @' + u, true); toast('✅ Collegato a @' + u, 0); }
+    for (const m of d.messages || (Array.isArray(d) ? d : [d])) { try { EUL.conta++; eulerLeggi(m); } catch (e) { } } };
+  w.onclose = ev => { EUL.w = null; const c = ev.code; dico(CHIUSURE[c] || 'Collegamento chiuso (codice ' + c + '), riprovo', false); if (![4400, 4401, 4403].includes(c)) dopo(c === 4429 ? 60 : c === 4404 ? 15 : 6); };
+}
+function eulerLeggi(m) {
+  const tipo = String(m.type || m.event || ''), d = m.data || m, us = d.user || {}, nome = us.nickname || us.nickName || us.uniqueId || us.displayId || 'Qualcuno', id = String(us.userId || us.id || us.uniqueId || nome);
+  if (/^(Webcast)?Gift(Message)?$/i.test(tipo)) {
+    const gd = d.giftDetails || d.gift || d.extendedGiftInfo || {}, rip = Math.max(1, num(d.repeatCount)), monete = num(gd.diamondCount != null ? gd.diamondCount : gd.diamond_count != null ? gd.diamond_count : d.diamondCount), gruppo = String(d.groupId || 0); let nuovi = rip;
+    if (num(gd.giftType != null ? gd.giftType : gd.type != null ? gd.type : d.giftType) === 1) {   // regali in serie: conto solo quelli nuovi a ogni aggiornamento
+      const key = [id, d.giftId || gd.id, gruppo].join('|'), ora = Date.now(); let c = EUL.combo.get(key) || { r: 0, q: 0 };
+      if (gruppo === '0' && (rip < c.r || ora - c.q > 20000)) c = { r: 0 };
+      nuovi = Math.max(0, rip - c.r); EUL.combo.set(key, { r: Math.max(rip, c.r), q: ora });
+      if (EUL.combo.size > 2000) for (const [a, b] of EUL.combo) if (ora - b.q > 300000) EUL.combo.delete(a);
+    }
+    if (nuovi) onEvent({ type: 'gift', user: nome, coins: Math.max(1, monete), count: nuovi });
+  } else if (/^(Webcast)?Like(Message)?$/i.test(tipo)) onEvent({ type: 'like', count: Math.max(1, num(d.likeCount != null ? d.likeCount : d.count)) });
+  else if (/^(Webcast)?(Social(Message)?|Follow)$/i.test(tipo)) {
+    const txt = tipo + ' ' + JSON.stringify([d.displayType, d.common && d.common.displayText && d.common.displayText.key]), az = num(d.action);
+    if ((/follow/i.test(txt) || (az === 1 && !/share/i.test(txt))) && !EUL.follow.has(id)) { EUL.follow.add(id); onEvent({ type: 'follow', user: nome }); }
   }
 }
-function connectEuler() {
-  clearTimeout(euT); if (ews) { ews.onclose = null; try { ews.close(); } catch (e) { } ews = null; }
-  if (!EU || !EU.user || !EU.key) return false;
-  stat('Collegamento a @' + EU.user + '…'); let ok = false;
-  try { ews = new WebSocket('wss://ws.eulerstream.com?uniqueId=' + encodeURIComponent(EU.user) + '&apiKey=' + encodeURIComponent(EU.key)); } catch (e) { stat('Collegamento non riuscito.'); return false; }
-  ews.onmessage = ev => {
-    if (typeof ev.data !== 'string') { stat('Dati in un formato non previsto: dillo a Claude.'); return; }
-    let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
-    if (!ok) { ok = true; live = true; euStato = 'collegato'; sendStato(); stat(''); $('cfg').classList.remove('on'); $('gear').classList.remove('on'); $('test').classList.remove('on'); toast('✅ Collegato a @' + EU.user, 0); }
-    (d.messages || (Array.isArray(d) ? d : [d])).forEach(m => { try { euHandle(m); } catch (e) { } });
-  };
-  ews.onclose = ev => { ews = null; live = false; const c = ev.code, fermo = c === 4400 || c === 4401 || c === 4403; stat((CHIUSURE[c] || 'Collegamento chiuso (codice ' + c + '): riprovo.')); if (fermo) { $('gear').classList.add('on'); return; } euT = setTimeout(connectEuler, c === 4429 ? 60000 : c === 4404 ? 15000 : 5000); };
-  return true;
+
+// canale dei comandi tra pannello e gioco: messaggi cifrati su due servizi pubblici
+const CANALI = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ENC = new TextEncoder(), DEC = new TextDecoder();
+const unisci = (...p) => { const o = new Uint8Array(p.reduce((n, a) => n + a.length, 0)); let i = 0; for (const a of p) { o.set(a, i); i += a.length; } return o; };
+const testoMq = t => { const b = ENC.encode(t); return unisci([b.length >> 8, b.length & 255], b); };
+const pacchetto = (tipo, ...p) => { const corpo = unisci(...p), lun = []; let n = corpo.length; do { let b = n % 128; n = n >> 7; if (n) b |= 128; lun.push(b); } while (n); return unisci([tipo], lun, corpo); };
+const esa = a => Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+class Canale {
+  constructor(segreto, ruolo, ricevi, canali = window.CANALI_PROVA || CANALI) {
+    this.ricevi = ricevi; this.visti = new Set(); this.w = [];
+    this.pronto = this.chiave(segreto).then(() => { const [a, b] = ruolo === 'gioco' ? ['p', 'g'] : ['g', 'p']; this.ascolto = 'smm/' + this.id + '/' + a; this.scrivo = 'smm/' + this.id + '/' + b; canali.forEach((u, i) => this.apri(u, i)); });
+  }
+  async chiave(s) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', ENC.encode('canale ' + s))); this.id = esa(h.slice(0, 12)); this.k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', ENC.encode('chiave ' + s)), 'AES-GCM', false, ['encrypt', 'decrypt']); }
+  apri(u, i) {
+    if (this.chiuso) return; const st = this.w[i] = { ok: false }; let w, buf = new Uint8Array(0), ping;
+    try { w = st.w = new WebSocket(u, 'mqtt'); } catch (e) { return; }
+    w.binaryType = 'arraybuffer';
+    w.onopen = () => w.send(pacchetto(16, testoMq('MQTT'), [4, 2, 0, 60], testoMq('smm' + esa(crypto.getRandomValues(new Uint8Array(8))))));
+    w.onmessage = ev => { buf = unisci(buf, new Uint8Array(ev.data));
+      for (;;) { let lun = 0, mol = 1, pos = 1, b; do { if (pos >= buf.length) return; b = buf[pos++]; lun += (b & 127) * mol; mol *= 128; } while (b & 128);
+        if (lun > 20000) return w.close(); if (buf.length < pos + lun) return; const tipo = buf[0] >> 4, d = buf.slice(pos, pos + lun); buf = buf.slice(pos + lun);
+        if (tipo === 2 && !d[1]) { w.send(pacchetto(130, [0, 1], testoMq(this.ascolto), [0])); ping = setInterval(() => w.send(Uint8Array.of(192, 0)), 25000); }
+        else if (tipo === 9) st.ok = true; else if (tipo === 3) this.arrivato(d.slice(2 + (d[0] << 8) + d[1])); } };
+    w.onclose = () => { st.ok = false; clearInterval(ping); if (!this.chiuso) setTimeout(() => this.apri(u, i), 5000 + Math.random() * 3000); };
+  }
+  async arrivato(b) { try { const m = JSON.parse(DEC.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, this.k, b.slice(12)))); if (this.visti.has(m.i) || Math.abs(Date.now() - m.q) > 120000) return; this.visti.add(m.i); if (this.visti.size > 500) this.visti.delete(this.visti.values().next().value); this.ricevi(m.d); } catch (e) { } }
+  async manda(d) { await this.pronto; const iv = crypto.getRandomValues(new Uint8Array(12)), i = esa(crypto.getRandomValues(new Uint8Array(8))), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.k, ENC.encode(JSON.stringify({ i, q: Date.now(), d }))));
+    for (let n = 0; n < 32 && !this.w.some(a => a.ok); n++) await new Promise(r => setTimeout(r, 250));
+    let ok = false; for (const a of this.w) if (a.ok && a.w.readyState === 1) { a.w.send(pacchetto(48, testoMq(this.scrivo), iv, c)); ok = true; } return ok; }
+  chiudi() { this.chiuso = true; for (const a of this.w) if (a.w) a.w.close(); }
 }
-function openCfg() { $('cfgU').value = EU ? EU.user : ''; $('cfgK').value = EU ? EU.key : ''; $('cfg').classList.add('on'); }
-$('gear').addEventListener('click', openCfg);
-$('cfgX').addEventListener('click', () => { $('cfg').classList.remove('on'); if (!live) $('test').classList.add('on'); });
-$('cfgDel').addEventListener('click', () => { EU = null; try { localStorage.removeItem('serpente-euler'); } catch (e) { } clearTimeout(euT); if (ews) { ews.onclose = null; ews.close(); ews = null; } live = false; stat('Scollegato.'); $('gear').classList.add('on'); });
-$('cfgF').addEventListener('submit', e => { e.preventDefault(); const user = $('cfgU').value.trim().replace(/^@/, ''), key = $('cfgK').value.trim(); if (!user || !key) { $('cfgMsg').textContent = 'Servono tutti e due i campi.'; return; } EU = { user, key, t: EU && EU.t || '' }; try { localStorage.setItem('serpente-euler', JSON.stringify(EU)); } catch (e) { } audio(); wake(); connectEuler(); });
-{ let lp = 0; $('leg').style.pointerEvents = 'auto'; const st = () => { lp = setTimeout(() => { if (!MIO_SERVER && !IN_CLAUDE) openCfg(); }, 1000); }, en = () => clearTimeout(lp); ['pointerdown'].forEach(v => $('leg').addEventListener(v, st)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(v => $('leg').addEventListener(v, en)); }
-// lo schermo non deve spegnersi durante la LIVE
+
+// gioco vero: si collega a TikTok e ascolta i comandi del pannello
+function avviaGioco() {
+  if (avviso) stat(avviso); if (!CFG || !CFG.u || !CFG.k) return;
+  eulerAvvia(CFG.u, CFG.k);
+  if (CFG.t && window.crypto && crypto.subtle) { let t = 0; const can = new Canale(CFG.t, 'gioco', m => { if (m.c !== 'ping') comando(m); if (!t) t = setTimeout(() => { t = 0; rispondi(); }, 250); });
+    const rispondi = () => can.manda({ tk: EUL.testo, ok: EUL.ok, u: CFG.u, n: G.level, fatti: G.done, pct: S ? Math.floor(S.len / N * 100) : 0, ev: EUL.conta }).catch(() => { }); EUL.cambia = rispondi; }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); if (!EUL.w) eulerAvvia(CFG.u, CFG.k); } });
+}
+// pannello: prova locale, creazione del link, controllo a distanza
+function avviaPannello() {
+  let P = leggiLS('serpente-pannello'), can = null, canT = '', attesa = 0; const altro = leggiLS('dormire-pannello');
+  $('u').value = (P && P.u) || ''; $('k').value = (P && P.k) || (altro && altro.k) || ''; if (!(P && P.k) && altro && altro.k) $('kn').textContent = 'Ho ritrovato la chiave che usi per il gioco dell\'omino.';
+  const b64 = () => btoa(String.fromCharCode(...ENC.encode(JSON.stringify({ u: P.u, k: P.k, t: P.t })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), link = () => LINK_BASE + '#c=' + b64();
+  const scrivi = (id, t, ok) => { $(id).textContent = t; $(id).className = ok === undefined ? '' : ok ? 'ok' : 'no'; };
+  const remoto = async m => { if (!P) return scrivi('st', 'Prima crea il link al punto 1', false); if (!can) return scrivi('st', 'Il controllo a distanza funziona solo dalla pagina online (https)', false);
+    const io = attesa = Date.now(); scrivi('st', 'Aspetto risposta dal gioco in LIVE Studio...');
+    setTimeout(() => { if (attesa === io) scrivi('st', 'Nessuna risposta: in LIVE Studio manca questo link, oppure c\'è ancora la versione vecchia. Togli la sorgente e rimettila', false); }, 14000);
+    if (!(await can.manda(m).catch(() => false))) { attesa = 0; scrivi('st', 'Non riesco a raggiungere il canale dei comandi. Il gioco e la LIVE funzionano lo stesso', false); } };
+  function aggiorna() { $('copia').disabled = $('apri').disabled = !P; document.querySelectorAll('[data-l]').forEach(b => { b.disabled = !P; }); if (!P) return;
+    scrivi('lk', SU_GITHUB ? 'Il link è pronto e resta sempre lo stesso' : 'Il link è pronto. Funziona dopo che hai caricato serpente.html su GitHub', true);
+    if (canT !== P.t && window.crypto && crypto.subtle) { if (can) can.chiudi(); canT = P.t; can = new Canale(P.t, 'pannello', r => { attesa = 0; scrivi('st', 'Gioco aperto, profilo @' + r.u + '. TikTok: ' + r.tk + '. Messaggi ricevuti dalla LIVE: ' + r.ev + '. Livello ' + r.n + ', livelli superati ' + r.fatti + ', serpente al ' + r.pct + '%', r.ok); }); } }
+  $('f').onsubmit = e => { e.preventDefault(); const u = $('u').value.trim().replace(/^.*@/, '').replace(/\/.*$/, ''), k = $('k').value.trim(); if (!/^[\w.]{2,30}$/.test(u) || k.length < 8) return scrivi('lk', 'Controlla nome utente e chiave', false);
+    P = { u, k, t: (P && P.t) || 'serpente-' + esa(crypto.getRandomValues(new Uint8Array(12))) }; $('u').value = u; try { localStorage.setItem('serpente-pannello', JSON.stringify(P)); } catch (err) { } aggiorna(); };
+  $('copia').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('copia').textContent = 'Copiato'; } catch (e) { prompt('Copia questo link:', link()); } setTimeout(() => { $('copia').textContent = 'Copia il link'; }, 1600); };
+  $('apri').onclick = () => window.open((SU_GITHUB ? LINK_BASE : location.href.split('#')[0]) + '#c=' + b64(), '_blank');
+  document.querySelectorAll('[data-p]').forEach(b => { b.onclick = () => comando(JSON.parse(b.dataset.p)); });
+  document.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { if (b.dataset.sicuro && !b.dataset.ok) { const t = b.textContent; b.dataset.ok = 1; b.textContent = 'Premi ancora'; setTimeout(() => { delete b.dataset.ok; b.textContent = t; }, 3500); return; } delete b.dataset.ok; remoto(JSON.parse(b.dataset.l)); }; });
+  let tc; document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; el.value = CONF[k]; const mostra = () => { el.nextElementSibling.textContent = el.value; }; mostra();
+    el.oninput = () => { mostra(); comando({ c: 'conf', v: { [k]: +el.value } }); clearTimeout(tc); if (P && can) tc = setTimeout(() => remoto({ c: 'conf', v: Object.assign({}, CONF) }), 900); }; });
+  aggiorna();
+}
+// lo schermo non deve spegnersi durante la LIVE (telefono)
 let WL = null; async function wake() { try { if (navigator.wakeLock && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) { } }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); if (EU && !ews && !MIO_SERVER) connectEuler(); } });
 addEventListener('pointerup', wake);
 function boot(hot) {
-  let st = hot && hot.level != null ? hot : null; if (!st) { try { st = JSON.parse(localStorage.getItem('serpente-mele') || 'null'); } catch (e) { } }
+  let st = hot && hot.level != null ? hot : leggiLS(SALVA);
   load(st); newLevel(false); audio();
-  relay();
-  if (!connect()) { if (!IN_CLAUDE && EU) connectEuler(); else { $('test').classList.add('on'); if (!IN_CLAUDE) $('gear').classList.add('on'); } }
+  if (GIOCO) avviaGioco(); else avviaPannello();
   try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ level: G.level, done: G.done, likeAcc: G.likeAcc, top: G.top })); } catch (e) { }
   requestAnimationFrame(loop);
 }
-window.__game = { euHandle, G, get S() { return S; }, step, render, onEvent, stop() { running = false; } };
+window.__game = { eulerLeggi, comando, EUL, G, get S() { return S; }, step, render, onEvent, stop() { running = false; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude && window.claude.hot && window.claude.hot.data);
 </script>
 </body>
